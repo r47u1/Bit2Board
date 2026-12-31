@@ -333,6 +333,32 @@ data class KeyboardColorScheme(
             suggestionForeground = Color(0xFFFFFFFF)
         )
 
+        /**
+         * Bit2Board Tactile Light: warm light-gray board, off-white chiclet
+         * keys with a thick bottom bevel, charcoal modifiers, deep orange
+         * enter. Keycap material / lighting / sound come from TactileConfig.
+         */
+        val TactileLight = KeyboardColorScheme(
+            containerBackground = Color(0xFFE7E4DD),
+            keyBackground = Color(0xFFF8F7F3),
+            keyForeground = Color(0xFF2B2B2E),
+            keyBorder = Color(0xFFD8D4CB),
+            keyShadow = Color(0xFFB9B4A8),
+            actionKeyBackground = Color(0xFF3A3A3D),
+            actionKeyForeground = Color(0xFFF5F4F0),
+            shiftActiveColor = Color(0xFFF06414),
+            accentColor = Color(0xFFF06414),
+            moreKeysBackground = Color(0xFFF8F7F3),
+            guidelineColor = Color(0xFFF06414),
+            suggestionBackground = Color(0xFFE7E4DD),
+            suggestionForeground = Color(0xFF3A3A3D),
+            keyPressedBackground = Color(0xFFE3E0D8),
+            keyPressedForeground = Color(0xFF2B2B2E),
+            modifierKeyForeground = Color(0xFFF5F4F0),
+            modifierKeyBackground = Color(0xFF3A3A3D),
+            accentForeground = Color(0xFFFFFFFF)
+        )
+
         val DefaultLight = KeyboardColorScheme(
             containerBackground = Color(0xFFE9EAEE),
             keyBackground = Color(0xFFFFFFFF),

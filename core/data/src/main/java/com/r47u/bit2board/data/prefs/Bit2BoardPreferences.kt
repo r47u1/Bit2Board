@@ -1,5 +1,7 @@
 package com.r47u.bit2board.data.prefs
 
+import com.r47u.bit2board.common.tactile.TactileConfig
+
 /**
  * Immutable snapshot of all user-configurable settings and preferences for Bit2Board.
  */
@@ -28,6 +30,8 @@ data class Bit2BoardPreferences(
     val vibrationStrength: Int = 50, // 0 - 100%
     val soundOnKeypress: Boolean = false,
     val soundVolume: Int = 100, // 1 - 100%
+    // Tactile theme (keycaps / lighting / switch sound); disabled by default
+    val tactile: TactileConfig = TactileConfig(),
     val longPressDelayMs: Int = 300, // 100 - 600 ms
     val longPressPrimaryShortcutsEnabled: Boolean = true,
     val longPressPrimaryShortcutsSecondary: Boolean = true,
@@ -133,6 +137,7 @@ data class Bit2BoardPreferences(
         const val THEME_TOKYO_NIGHT = "tokyo_night"
         const val THEME_NORD = "nord"
         const val THEME_DEFAULT_LIGHT = "default_light"
+        const val THEME_TACTILE_LIGHT = TactileConfig.THEME_ID
         const val THEME_ADAPTIVE = "dynamic_adaptive"
         const val THEME_ADAPTIVE_STROKED = "dynamic_adaptive_stroked"
 

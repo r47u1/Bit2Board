@@ -167,6 +167,7 @@ fun SettingsUnifiedTopBar(
         is SettingsScreen.Main -> "Bit2Board"
         is SettingsScreen.AppearanceThemes -> "Appearance & Themes"
         is SettingsScreen.ThemeDesigner -> "Theme Studio"
+        is SettingsScreen.TactileThemeEditor -> "Bit2Board Tactile Light"
         is SettingsScreen.KeyboardLayouts -> "Keyboard Layouts"
         is SettingsScreen.LanguageExtensions -> "Language Extensions"
         is SettingsScreen.Preferences -> "Preferences"
@@ -185,6 +186,7 @@ fun SettingsUnifiedTopBar(
         is SettingsScreen.Main -> null
         is SettingsScreen.AppearanceThemes -> "Themes & key styling"
         is SettingsScreen.ThemeDesigner -> if (screen.editingThemeId != null) "Edit custom theme" else "Create & customize theme"
+        is SettingsScreen.TactileThemeEditor -> "Keycaps, lighting & switch sound"
         is SettingsScreen.KeyboardLayouts -> "Active layouts & preview"
         is SettingsScreen.LanguageExtensions -> "Download & sideload languages, layouts & dictionaries"
         is SettingsScreen.Preferences -> "Haptics, key display & feedback"
