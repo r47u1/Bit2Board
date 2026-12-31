@@ -102,6 +102,7 @@ fun AppearanceThemesScreen(
     pendingImportUri: Uri? = null,
     onClearPendingImportUri: () -> Unit = {},
     onOpenThemeDesigner: (editingThemeId: String?) -> Unit = {},
+    onOpenTactileEditor: () -> Unit = {},
     onBack: () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -228,6 +229,32 @@ fun AppearanceThemesScreen(
                         }
                     }
                 }
+            }
+        }
+
+        // Tactile theme editor entry (keycaps / lighting / sound)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(if (colors.isDark) Color(0xFF22242A) else Color(0xFFF1F3F9))
+                .border(1.5.dp, colors.cardBorder, RoundedCornerShape(16.dp))
+                .clickable { onOpenTactileEditor() }
+                .padding(horizontal = 16.dp, vertical = 14.dp)
+        ) {
+            Column {
+                Text(
+                    text = "Bit2Board Tactile Light",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary
+                )
+                Text(
+                    text = "Customize keycaps, lighting & switch sound",
+                    fontSize = 12.sp,
+                    color = colors.textSecondary
+                )
             }
         }
 

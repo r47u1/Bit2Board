@@ -15,6 +15,10 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.r47u.bit2board.common.tactile.KeycapProfile
+import com.r47u.bit2board.common.tactile.LightingMode
+import com.r47u.bit2board.common.tactile.SoundProfile
+import com.r47u.bit2board.common.tactile.TactileConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -188,6 +192,16 @@ class Bit2BoardPreferencesRepository private constructor(
         val VIBRATION_STRENGTH = intPreferencesKey("pref_vibration_strength")
         val SOUND_ON_KEYPRESS = booleanPreferencesKey("pref_sound_on_keypress")
         val SOUND_VOLUME = intPreferencesKey("pref_sound_volume")
+        val TACTILE_ENABLED = booleanPreferencesKey("pref_tactile_enabled")
+        val TACTILE_KEYCAP = stringPreferencesKey("pref_tactile_keycap")
+        val TACTILE_LIGHTING = stringPreferencesKey("pref_tactile_lighting")
+        val TACTILE_LIGHTING_COLOR = intPreferencesKey("pref_tactile_lighting_color")
+        val TACTILE_RAINBOW = booleanPreferencesKey("pref_tactile_rainbow")
+        val TACTILE_BRIGHTNESS = floatPreferencesKey("pref_tactile_brightness")
+        val TACTILE_SPEED = floatPreferencesKey("pref_tactile_speed")
+        val TACTILE_SHINE_THROUGH = booleanPreferencesKey("pref_tactile_shine_through")
+        val TACTILE_SOUND = stringPreferencesKey("pref_tactile_sound")
+        val TACTILE_VOLUME = intPreferencesKey("pref_tactile_volume")
         val LONG_PRESS_DELAY_MS = intPreferencesKey("pref_long_press_delay_ms")
         val LONG_PRESS_PRIMARY_SHORTCUTS_ENABLED = booleanPreferencesKey("pref_long_press_primary_shortcuts_enabled")
         val LONG_PRESS_PRIMARY_SHORTCUTS_SECONDARY = booleanPreferencesKey("pref_long_press_primary_shortcuts_secondary")
@@ -285,6 +299,19 @@ class Bit2BoardPreferencesRepository private constructor(
                 vibrationStrength = prefs[PreferencesKeys.VIBRATION_STRENGTH] ?: 50,
                 soundOnKeypress = prefs[PreferencesKeys.SOUND_ON_KEYPRESS] ?: false,
                 soundVolume = prefs[PreferencesKeys.SOUND_VOLUME] ?: 100,
+                tactile = TactileConfig(
+                    enabled = prefs[PreferencesKeys.TACTILE_ENABLED] ?: false,
+                    keycap = KeycapProfile.fromId(prefs[PreferencesKeys.TACTILE_KEYCAP]),
+                    lighting = LightingMode.fromId(prefs[PreferencesKeys.TACTILE_LIGHTING]),
+                    lightingColorArgb = prefs[PreferencesKeys.TACTILE_LIGHTING_COLOR]
+                        ?: TactileConfig.DEFAULT_LIGHTING_COLOR,
+                    rainbow = prefs[PreferencesKeys.TACTILE_RAINBOW] ?: true,
+                    brightness = prefs[PreferencesKeys.TACTILE_BRIGHTNESS] ?: 1.0f,
+                    speed = prefs[PreferencesKeys.TACTILE_SPEED] ?: 1.0f,
+                    shineThroughLegends = prefs[PreferencesKeys.TACTILE_SHINE_THROUGH] ?: true,
+                    sound = SoundProfile.fromId(prefs[PreferencesKeys.TACTILE_SOUND]),
+                    volumePercent = prefs[PreferencesKeys.TACTILE_VOLUME] ?: 85
+                ).sanitized(),
                 longPressDelayMs = prefs[PreferencesKeys.LONG_PRESS_DELAY_MS] ?: 300,
                 longPressPrimaryShortcutsEnabled = prefs[PreferencesKeys.LONG_PRESS_PRIMARY_SHORTCUTS_ENABLED] ?: true,
                 longPressPrimaryShortcutsSecondary = prefs[PreferencesKeys.LONG_PRESS_PRIMARY_SHORTCUTS_SECONDARY] ?: true,
@@ -498,6 +525,26 @@ class Bit2BoardPreferencesRepository private constructor(
 
     suspend fun updateSoundVolume(volume: Int) {
         context.bit2boardDataStore.edit { it[PreferencesKeys.SOUND_VOLUME] = volume.coerceIn(1, 100) }
+    }
+
+    /** Applies the tactile theme editor state in one write. */
+    suspend fun updateTactileConfig(config: TactileConfig) {
+        val c = config.sanitized()
+        context.bit2boardDataStore.edit {
+            it[PreferencesKeys.TACTILE_ENABLED] = c.enabled
+            it[PreferencesKeys.TACTILE_KEYCAP] = c.keycap.id
+            it[PreferencesKeys.TACTILE_LIGHTING] = c.lighting.id
+            it[PreferencesKeys.TACTILE_LIGHTING_COLOR] = c.lightingColorArgb
+            it[PreferencesKeys.TACTILE_RAINBOW] = c.rainbow
+            it[PreferencesKeys.TACTILE_BRIGHTNESS] = c.brightness
+            it[PreferencesKeys.TACTILE_SPEED] = c.speed
+            it[PreferencesKeys.TACTILE_SHINE_THROUGH] = c.shineThroughLegends
+            it[PreferencesKeys.TACTILE_SOUND] = c.sound.id
+            it[PreferencesKeys.TACTILE_VOLUME] = c.volumePercent
+            // Keep the legacy sound toggle/volume in sync for the settings UI.
+            it[PreferencesKeys.SOUND_ON_KEYPRESS] = c.sound != SoundProfile.OFF
+            it[PreferencesKeys.SOUND_VOLUME] = c.volumePercent.coerceIn(1, 100)
+        }
     }
 
     suspend fun updateLongPressDelayMs(delayMs: Int) {

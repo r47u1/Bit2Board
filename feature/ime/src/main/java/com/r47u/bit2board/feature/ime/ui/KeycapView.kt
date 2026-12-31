@@ -72,6 +72,12 @@ import com.r47u.bit2board.theme.KeyboardColorScheme
 import com.r47u.bit2board.theme.Bit2BoardTheme
 import com.r47u.bit2board.theme.PerKeyRowRole
 import com.r47u.bit2board.theme.effectiveMoreKeysBackground
+import com.r47u.bit2board.theme.TactilePressBus
+import com.r47u.bit2board.theme.keycapMaterial
+import com.r47u.bit2board.theme.rememberTactileClockMs
+import com.r47u.bit2board.theme.tactileKeycap
+import com.r47u.bit2board.theme.tactileLightingColor
+import androidx.compose.ui.graphics.lerp as colorLerp
 import com.r47u.bit2board.data.prefs.Bit2BoardPreferences
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -147,6 +153,22 @@ fun KeycapView(
     longPressPrimaryShortcutsSecondary: Boolean = true
 ) {
     val colorScheme = Bit2BoardTheme.colorScheme
+    val tactile = Bit2BoardTheme.tactile
+    val tactileClockMs = rememberTactileClockMs(
+        running = tactile.enabled && tactile.lighting.animated
+    )
+    val tactileXFrac = ((keyIndex + 0.5f) / 10f).coerceIn(0f, 1f)
+    val tactileYFrac = (rowIndex / 4f).coerceIn(0f, 1f)
+    val tactileLighting = if (tactile.enabled) {
+        tactileLightingColor(
+            config = tactile,
+            xFrac = tactileXFrac,
+            yFrac = tactileYFrac,
+            keySeed = rowIndex * 16 + keyIndex,
+            nowMs = tactileClockMs,
+            presses = TactilePressBus.presses
+        )
+    } else null
     val density = LocalDensity.current
     val viewConfiguration = LocalViewConfiguration.current
     val haptic = LocalHapticFeedback.current
@@ -175,9 +197,20 @@ fun KeycapView(
         )
     }
 
-    val activeBackground = keyVisual.backgroundColor
+    val tactileMaterial = if (tactile.enabled) keycapMaterial(tactile.keycap) else null
+    val activeBackground = if (tactileMaterial != null && tactileMaterial.faceAlpha < 1f) {
+        keyVisual.backgroundColor.copy(alpha = tactileMaterial.faceAlpha)
+    } else {
+        keyVisual.backgroundColor
+    }
     val bgBrush = keyVisual.backgroundBrush
-    val foregroundColor = keyVisual.foregroundColor
+    val foregroundColor = if (
+        tactile.enabled && tactile.shineThroughLegends && tactileLighting != null
+    ) {
+        colorLerp(keyVisual.foregroundColor, tactileLighting.copy(alpha = 1f), 0.55f)
+    } else {
+        keyVisual.foregroundColor
+    }
     val displaySymbolLabel = key.displayLabel(shiftState)
 
     // Key shape: stadium pills for action/sym keys or custom pill/radius specs from theme
@@ -185,6 +218,8 @@ fun KeycapView(
     val customRadiusDp = keyVisual.cornerRadiusDp
     val keyShape = if (keyVisual.isPill) {
         RoundedCornerShape(percent = 50)
+    } else if (tactileMaterial != null) {
+        RoundedCornerShape((tactileMaterial.cornerDp * scaleFactor).dp)
     } else if (customRadiusDp != null) {
         RoundedCornerShape(customRadiusDp)
     } else {
@@ -251,7 +286,7 @@ fun KeycapView(
                 keyCoordinates = coords
                 onKeyPositioned(key, coords)
             }
-            .pointerInput(isInteractive) {
+            .pointerInput(isInteractive, tactile.enabled) {
                     if (!isInteractive) return@pointerInput
                     coroutineScope {
                         awaitEachGesture {
@@ -262,6 +297,9 @@ fun KeycapView(
                             isPressed = true
                             isMoreKeysActive = false
                             currentOnKeyPress.value(initialKey)
+                            if (tactile.enabled) {
+                                TactilePressBus.record(tactileXFrac, tactileYFrac)
+                            }
 
                             val isSymbolsToggleKey = initialKey.type == KeyType.SYMBOLS || initialKey.label == "?123" || initialKey.label == "?১২৩" || initialKey.label == "ABC"
                             var isSlidingDrag = false
@@ -671,6 +709,12 @@ fun KeycapView(
                     } else {
                         Modifier.background(activeBackground)
                     }
+                )
+                .tactileKeycap(
+                    config = tactile,
+                    faceColor = activeBackground,
+                    lighting = tactileLighting,
+                    pressed = isPressed
                 )
                 .then(
                     if (keyVisual.strokeWidthDp > 0.dp && keyVisual.strokeColor.alpha > 0.01f) {
