@@ -27,3 +27,6 @@
 -keep class com.r47u.bit2board.theme.** { *; }
 -keep class com.r47u.bit2board.data.layout.** { *; }
 
+
+# Keep TinyASR JNI bridge (native methods resolved by name)
+-keep class com.r47u.bit2board.feature.ime.voice.tinyasr.OnDeviceTinyAsr { *; }
