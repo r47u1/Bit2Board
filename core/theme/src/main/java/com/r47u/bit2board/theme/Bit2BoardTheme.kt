@@ -9,6 +9,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.r47u.bit2board.common.tactile.TactileConfig
 import com.r47u.bit2board.theme.R
 
 val KeyboardFontFamily = FontFamily(
@@ -46,6 +47,10 @@ val LocalKeyboardFontFamily = staticCompositionLocalOf {
     KeyboardFontFamily
 }
 
+val LocalTactileConfig = staticCompositionLocalOf {
+    TactileConfig()
+}
+
 object Bit2BoardTheme {
     val colorScheme: KeyboardColorScheme
         @Composable
@@ -56,17 +61,24 @@ object Bit2BoardTheme {
         @Composable
         @ReadOnlyComposable
         get() = LocalKeyboardFontFamily.current
+
+    val tactile: TactileConfig
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalTactileConfig.current
 }
 
 @Composable
 fun Bit2BoardTheme(
     colorScheme: KeyboardColorScheme = KeyboardColorScheme.DefaultDark,
     fontFamily: FontFamily? = null,
+    tactile: TactileConfig = TactileConfig(),
     content: @Composable () -> Unit
 ) {
     val resolvedFontFamily = fontFamily ?: KeyboardFontFamily
     CompositionLocalProvider(
         LocalKeyboardColorScheme provides colorScheme,
+        LocalTactileConfig provides tactile,
         LocalKeyboardFontFamily provides resolvedFontFamily,
         LocalTextStyle provides TextStyle(fontFamily = resolvedFontFamily),
         content = content

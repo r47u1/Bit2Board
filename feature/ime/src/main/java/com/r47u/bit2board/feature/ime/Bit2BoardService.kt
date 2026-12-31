@@ -853,7 +853,7 @@ class Bit2BoardService : InputMethodService() {
             androidx.compose.runtime.CompositionLocalProvider(
                 com.r47u.bit2board.feature.ime.ui.LocalResetOneShotShift provides ::resetOneShotShiftIfNeeded
             ) {
-            Bit2BoardTheme(colorScheme = colorScheme) {
+            Bit2BoardTheme(colorScheme = colorScheme, tactile = preferencesState.tactile) {
                 if (compactHardwareMode) {
                     HardwareKeyboardBar(
                         activeLayout = activeLayout,
@@ -1970,7 +1970,28 @@ class Bit2BoardService : InputMethodService() {
     private var cachedOneShotEffect: VibrationEffect? = null
 
     private fun performKeyFeedback(key: KeyDef? = null) {
-        if (preferencesState.soundOnKeypress) {
+        // Never make key sounds in password fields.
+        val inPasswordField = InputModeResolver.isPasswordField(
+            currentEditorInfoState ?: currentInputEditorInfo
+        )
+        val tactile = preferencesState.tactile
+        if (preferencesState.soundOnKeypress && !inPasswordField &&
+            tactile.sound != com.r47u.bit2board.common.tactile.SoundProfile.OFF
+        ) {
+            val role = when (key?.type) {
+                KeyType.SPACE -> com.r47u.bit2board.common.tactile.TactileKeyRole.SPACE
+                KeyType.DELETE -> com.r47u.bit2board.common.tactile.TactileKeyRole.BACKSPACE
+                KeyType.ACTION -> com.r47u.bit2board.common.tactile.TactileKeyRole.ENTER
+                KeyType.SHIFT -> com.r47u.bit2board.common.tactile.TactileKeyRole.SHIFT
+                KeyType.CHARACTER -> com.r47u.bit2board.common.tactile.TactileKeyRole.LETTER
+                else -> com.r47u.bit2board.common.tactile.TactileKeyRole.MODIFIER
+            }
+            com.r47u.bit2board.feature.ime.tactile.TactileSoundPlayer.play(
+                profile = tactile.sound,
+                role = role,
+                volumePercent = tactile.volumePercent
+            )
+        } else if (preferencesState.soundOnKeypress && !inPasswordField) {
             try {
                 val soundEffect = when (key?.type) {
                     KeyType.DELETE -> android.media.AudioManager.FX_KEYPRESS_DELETE

@@ -59,6 +59,13 @@ class ThemeRepository private constructor(private val context: Context) {
             scheme = KeyboardColorScheme.DefaultLight,
             category = ThemeCategory.ORIGINALS
         ),
+        "tactile_light" to ThemeOptionItem(
+            id = "tactile_light",
+            name = "Bit2Board Tactile Light",
+            description = "Chiclet keycaps with bevel depth, per-key lighting and mechanical switch sounds — customize in the tactile editor",
+            scheme = KeyboardColorScheme.TactileLight,
+            category = ThemeCategory.ORIGINALS
+        ),
         "default_dark" to ThemeOptionItem(
             id = "default_dark",
             name = "Default Dark",

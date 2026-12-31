@@ -546,6 +546,9 @@ fun Bit2BoardSettingsApp(
                             onOpenThemeDesigner = { editingThemeId ->
                                 navigateTo(SettingsScreen.ThemeDesigner(editingThemeId))
                             },
+                            onOpenTactileEditor = {
+                                navigateTo(SettingsScreen.TactileThemeEditor)
+                            },
                             onBack = navigateBack
                         )
                     }
@@ -583,6 +586,22 @@ fun Bit2BoardSettingsApp(
                         } else {
                             androidx.compose.runtime.LaunchedEffect(Unit) { navigateBack() }
                         }
+                    }
+
+                    is SettingsScreen.TactileThemeEditor -> {
+                        com.r47u.bit2board.ui.settings.TactileThemeEditorScreen(
+                            initial = preferences.tactile,
+                            onApply = { config ->
+                                scope.launch {
+                                    preferencesRepo.updateTactileConfig(config)
+                                    preferencesRepo.updateTheme(
+                                        com.r47u.bit2board.common.tactile.TactileConfig.THEME_ID
+                                    )
+                                }
+                                navigateBack()
+                            },
+                            onBack = navigateBack
+                        )
                     }
 
                     is SettingsScreen.KeyboardLayouts -> {
