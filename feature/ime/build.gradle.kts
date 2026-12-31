@@ -32,6 +32,14 @@ android {
             jniLibs.srcDirs("src/main/jniLibs")
         }
     }
+
+    // TinyASR JNI bridge (src/main/jni); the prebuilt libtinyasr.a is arm64-v8a
+    // only and the module is skipped when the archive is absent (see Android.mk).
+    externalNativeBuild {
+        ndkBuild {
+            path = file("src/main/jni/Android.mk")
+        }
+    }
 }
 
 // Automated cargo-ndk bridge task to build Rust core into jniLibs
@@ -119,6 +127,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.emoji2.emojipicker)
     implementation(libs.androidx.emoji2)
+    implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)
 }

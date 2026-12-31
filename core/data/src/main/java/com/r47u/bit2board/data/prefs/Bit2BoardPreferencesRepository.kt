@@ -378,7 +378,7 @@ class Bit2BoardPreferencesRepository private constructor(
                         coreActionNames.filter { it !in pinnedSet }).distinct()
                 },
                 voiceTypingEnabled = prefs[PreferencesKeys.VOICE_TYPING_ENABLED] ?: true,
-                voiceTypingProvider = prefs[PreferencesKeys.VOICE_TYPING_PROVIDER] ?: Bit2BoardPreferences.VOICE_PROVIDER_GOOGLE,
+                voiceTypingProvider = prefs[PreferencesKeys.VOICE_TYPING_PROVIDER] ?: Bit2BoardPreferences.VOICE_PROVIDER_TINYASR,
                 autoDeleteRecentClips = prefs[PreferencesKeys.AUTO_DELETE_RECENT_CLIPS] ?: fastCache.getBoolean("auto_delete_recent_clips", false),
                 autoDeleteRecentClipsDurationHours = prefs[PreferencesKeys.AUTO_DELETE_RECENT_CLIPS_DURATION_HOURS] ?: fastCache.getInt("auto_delete_recent_clips_duration_hours", 24),
                 extraRowOverrides = run {

@@ -40,7 +40,7 @@ Bit2Board comes with the essential features you need for everyday typing, withou
 * **Clipboard Manager**: History of copied text with pin/unpin support.
 * **Text Editing Panel**: Dedicated directional arrows, text selection handles, copy, cut, paste, undo, and redo.
 * **Emoji Picker**: Built-in emoji panel with search (WIP) and category tabs.
-* **Voice Typing**: Direct speech-to-text input via the system voice recognizer.
+* **Voice Typing**: Offline TinyASR dictation (Bangla/English, fully on-device; model downloaded once from Settings > Voice Typing, SHA-256 verified) with fallback to the system voice recognizer.
 * **One-Handed Mode & Resizing**: Toggleable left/right one-handed modes and adjustable keyboard height.
 * **Haptic Feedback**: Keypress vibration support.
 * **Themes**: Bundled color themes and a theme designer.
