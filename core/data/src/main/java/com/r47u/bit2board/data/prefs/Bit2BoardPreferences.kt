@@ -85,7 +85,7 @@ data class Bit2BoardPreferences(
 
     // Voice Typing
     val voiceTypingEnabled: Boolean = true,
-    val voiceTypingProvider: String = VOICE_PROVIDER_GOOGLE,
+    val voiceTypingProvider: String = VOICE_PROVIDER_TINYASR,
 
     val autoDeleteRecentClips: Boolean = false,
     val autoDeleteRecentClipsDurationHours: Int = 24,
@@ -126,6 +126,7 @@ data class Bit2BoardPreferences(
 
     companion object {
         const val VOICE_PROVIDER_GOOGLE = "google"
+        const val VOICE_PROVIDER_TINYASR = "tinyasr"
 
         const val THEME_DEFAULT_DARK = "default_dark"
         const val THEME_AMOLED_BLACK = "amoled_black"

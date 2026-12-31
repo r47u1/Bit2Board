@@ -893,11 +893,14 @@ class Bit2BoardService : InputMethodService() {
                     vibrationEnabled = preferencesState.vibrateOnKeypress,
                     voiceInputState = voiceInputState,
                     onStartVoiceTyping = {
-                        finishComposing()
-                        lastGestureCommittedWord = ""
-                        isGestureAlternativeActive = false
-                        voiceSessionTracker.reset()
-                        voiceInputManager.start(activeLayout.language)
+                        // Never run voice input (offline or system) in password fields.
+                        if (!InputModeResolver.isPasswordField(currentEditorInfoState)) {
+                            finishComposing()
+                            lastGestureCommittedWord = ""
+                            isGestureAlternativeActive = false
+                            voiceSessionTracker.reset()
+                            voiceInputManager.start(activeLayout.language, preferencesState.voiceTypingProvider)
+                        }
                     },
                     onDismissVoiceTyping = { voiceInputManager.stop() },
                     voiceTypingEnabled = preferencesState.voiceTypingEnabled,

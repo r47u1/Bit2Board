@@ -33,7 +33,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.r47u.bit2board.data.prefs.Bit2BoardPreferences
+import com.r47u.bit2board.feature.ime.voice.tinyasr.OnDeviceTinyAsr
+import com.r47u.bit2board.feature.ime.voice.tinyasr.VoiceModelCatalog
 
 @Composable
 fun VoiceTypingScreen(
@@ -95,23 +99,27 @@ fun VoiceTypingScreen(
 
         SettingsGroup {
             SettingsRadioOption(
-                title = "Google Speech Recognizer",
-                subtitle = "Default speech recognition engine with live continuous dictation",
-                selected = preferences.voiceTypingProvider == Bit2BoardPreferences.VOICE_PROVIDER_GOOGLE,
+                title = "TinyASR Offline (Recommended)",
+                subtitle = "Fully on-device Bangla/English dictation. Audio never leaves your phone. Falls back to the system recognizer if no model is downloaded.",
+                selected = preferences.voiceTypingProvider == Bit2BoardPreferences.VOICE_PROVIDER_TINYASR,
                 position = GroupPosition.TOP,
-                onSelect = { onUpdateVoiceTypingProvider(Bit2BoardPreferences.VOICE_PROVIDER_GOOGLE) }
+                onSelect = { onUpdateVoiceTypingProvider(Bit2BoardPreferences.VOICE_PROVIDER_TINYASR) }
             )
 
             SettingsRadioOption(
-                title = "Offline models (Coming Soon)",
-                subtitle = "",
-                selected = false,
+                title = "Google Speech Recognizer",
+                subtitle = "System speech recognition engine with live continuous dictation",
+                selected = preferences.voiceTypingProvider == Bit2BoardPreferences.VOICE_PROVIDER_GOOGLE,
                 position = GroupPosition.BOTTOM,
-                onSelect = {
-                    // Coming soon notice
-                }
+                onSelect = { onUpdateVoiceTypingProvider(Bit2BoardPreferences.VOICE_PROVIDER_GOOGLE) }
             )
         }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // 2b. TinyASR offline models (download is user-triggered, SHA-256 verified)
+        SettingsCategoryHeader(title = "TinyASR Offline Models")
+        TinyAsrModelList()
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -186,5 +194,87 @@ fun VoiceTypingScreen(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
+    }
+}
+
+
+@Composable
+private fun TinyAsrModelList() {
+    val context = LocalContext.current
+    val colors = LocalSettingsColors.current
+    val scope = rememberCoroutineScope()
+    var refreshTick by remember { mutableStateOf(0) }
+    var busyModelId by remember { mutableStateOf<String?>(null) }
+    var statusText by remember { mutableStateOf<String?>(null) }
+    val nativeOk = remember { OnDeviceTinyAsr.nativeAvailable }
+
+    if (!nativeOk) {
+        Text(
+            text = "TinyASR native library is not available on this device/build yet. Voice typing will use the system recognizer.",
+            fontSize = 13.sp,
+            color = colors.textSecondary,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+        )
+    }
+
+    VoiceModelCatalog.all.forEach { spec ->
+        val downloaded = remember(refreshTick, spec.id) { VoiceModelCatalog.isDownloaded(context, spec) }
+        val busy = busyModelId == spec.id
+        Card(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = colors.activeCardBg)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(spec.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = colors.activeCardText)
+                    Text(
+                        text = "${spec.sizeLabel} · ${spec.badge}" + if (downloaded) " · Downloaded" else "",
+                        fontSize = 12.sp,
+                        color = colors.activeCardSubtext,
+                        modifier = Modifier.padding(top = 2.dp)
+                    )
+                }
+                Button(
+                    enabled = !busy && busyModelId == null,
+                    onClick = {
+                        busyModelId = spec.id
+                        statusText = if (downloaded) "Removing ${spec.shortLabel}..." else "Downloading ${spec.shortLabel}..."
+                        scope.launch {
+                            if (downloaded) {
+                                VoiceModelCatalog.deleteModel(context, spec)
+                                statusText = "${spec.shortLabel} removed"
+                            } else {
+                                val result = VoiceModelCatalog.downloadAndActivate(context, spec) { progress ->
+                                    statusText = "${spec.shortLabel}: ${progress.stage} ${(progress.fraction * 100).toInt()}%"
+                                }
+                                statusText = if (result.isSuccess) {
+                                    "${spec.shortLabel} ready for offline voice typing"
+                                } else {
+                                    "Download failed: ${result.exceptionOrNull()?.message ?: "unknown error"}"
+                                }
+                            }
+                            busyModelId = null
+                            refreshTick++
+                        }
+                    },
+                    shape = CircleShape
+                ) {
+                    Text(if (busy) "..." else if (downloaded) "Delete" else "Download")
+                }
+            }
+        }
+    }
+
+    statusText?.let {
+        Text(
+            text = it,
+            fontSize = 13.sp,
+            color = colors.textSecondary,
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp)
+        )
     }
 }

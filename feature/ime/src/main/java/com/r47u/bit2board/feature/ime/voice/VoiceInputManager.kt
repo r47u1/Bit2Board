@@ -12,7 +12,13 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.core.content.ContextCompat
+import com.r47u.bit2board.feature.ime.voice.tinyasr.OnDeviceTinyAsr
+import com.r47u.bit2board.feature.ime.voice.tinyasr.TinyAsrRecorder
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
@@ -27,8 +33,10 @@ sealed class VoiceInputState {
 }
 
 /**
- * Manages Google Speech Recognizer lifecycle, continuous listening, locale mapping,
- * and input connection text streaming.
+ * Manages voice typing lifecycle: offline TinyASR (primary, when a model is
+ * downloaded and the native library is present) with graceful fallback to the
+ * system/Google Speech Recognizer, plus input connection text streaming.
+ * TinyASR recognition is fully on-device; audio never leaves the phone.
  */
 class VoiceInputManager(private val context: Context) {
 
@@ -44,6 +52,10 @@ class VoiceInputManager(private val context: Context) {
 
     private var isListeningActive = false
     private var currentLanguage = "en"
+    private var currentProvider = PROVIDER_TINYASR
+    private var tinyRecorder: TinyAsrRecorder? = null
+    private var usingTinyAsr = false
+    private val tinyScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var currentIntent: Intent? = null
     private var activeSessionId: Long = 0L
     private var lastEmittedPartial: String = ""
@@ -117,8 +129,9 @@ class VoiceInputManager(private val context: Context) {
         pendingErrorResetRunnable = null
     }
 
-    fun start(layoutLanguage: String) {
+    fun start(layoutLanguage: String, provider: String = PROVIDER_TINYASR) {
         currentLanguage = layoutLanguage
+        currentProvider = provider
         cancelPendingCallbacks()
         lastEmittedPartial = ""
 
@@ -130,10 +143,18 @@ class VoiceInputManager(private val context: Context) {
         if (!hasPermission) {
             isPendingStart = true
             pendingLanguage = layoutLanguage
+            pendingProvider = provider
             val intent = Intent(context, VoicePermissionActivity::class.java).apply {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }
             context.startActivity(intent)
+            return
+        }
+
+        // Offline TinyASR first; fall through to the system recognizer when the
+        // native library or a downloaded model is unavailable (e.g. non-arm64).
+        if (provider == PROVIDER_TINYASR && OnDeviceTinyAsr.hasReadyModel(context)) {
+            startTinyAsr(layoutLanguage)
             return
         }
 
@@ -166,6 +187,56 @@ class VoiceInputManager(private val context: Context) {
         currentIntent = intent
 
         initAndStart(intent)
+    }
+
+    private fun startTinyAsr(layoutLanguage: String) {
+        isListeningActive = true
+        usingTinyAsr = true
+        _state.value = VoiceInputState.Listening("Speak now (offline)")
+        val recorder = TinyAsrRecorder(context)
+        tinyRecorder = recorder
+        val lang = layoutLanguage.substringBefore('-').lowercase(Locale.ROOT).ifBlank { "bn" }
+        tinyScope.launch {
+            val result = recorder.start(
+                scope = tinyScope,
+                langCode = lang,
+                allowPersonalContext = false,
+                onPartial = { text ->
+                    if (isListeningActive && text.isNotBlank() && text != lastEmittedPartial) {
+                        lastEmittedPartial = text
+                        _state.value = VoiceInputState.Listening("Listening (offline)...")
+                        onPartialResult?.invoke(text)
+                    }
+                },
+                onSentenceCommitted = { sentence ->
+                    if (isListeningActive && sentence.isNotBlank()) {
+                        lastEmittedPartial = ""
+                        onFinalResult?.invoke(sentence.trim())
+                    }
+                }
+            )
+            if (result.isFailure && isListeningActive) {
+                // Native/model failure at start: fall back to system recognizer.
+                usingTinyAsr = false
+                tinyRecorder = null
+                isListeningActive = false
+                start(currentLanguage, PROVIDER_GOOGLE)
+            }
+        }
+    }
+
+    private fun stopTinyAsr() {
+        val recorder = tinyRecorder ?: return
+        tinyRecorder = null
+        usingTinyAsr = false
+        val lang = currentLanguage.substringBefore('-').lowercase(Locale.ROOT).ifBlank { "bn" }
+        tinyScope.launch {
+            val sentences = recorder.stopAndFinish(lang, cleanAfter = true).getOrDefault(emptyList())
+            for (sentence in sentences) {
+                if (sentence.isNotBlank()) onFinalResult?.invoke(sentence.trim())
+            }
+            onSpeechDismissed?.invoke()
+        }
     }
 
     private fun initAndStart(intent: Intent) {
@@ -321,6 +392,15 @@ class VoiceInputManager(private val context: Context) {
     }
 
     fun stop() {
+        if (usingTinyAsr) {
+            isListeningActive = false
+            activeSessionId++
+            lastEmittedPartial = ""
+            cancelPendingCallbacks()
+            _state.value = VoiceInputState.Idle
+            stopTinyAsr()
+            return
+        }
         if (!isListeningActive && _state.value is VoiceInputState.Idle && speechRecognizer == null) return
         isListeningActive = false
         activeSessionId++
@@ -358,13 +438,17 @@ class VoiceInputManager(private val context: Context) {
         @Volatile
         private var activeManagerInstance: VoiceInputManager? = null
 
+        const val PROVIDER_TINYASR = "tinyasr"
+        const val PROVIDER_GOOGLE = "google"
+
         private var isPendingStart = false
         private var pendingLanguage = "en"
+        private var pendingProvider = PROVIDER_TINYASR
 
         fun onPermissionResult(granted: Boolean) {
             if (granted && isPendingStart) {
                 isPendingStart = false
-                activeManagerInstance?.start(pendingLanguage)
+                activeManagerInstance?.start(pendingLanguage, pendingProvider)
             } else {
                 isPendingStart = false
             }
