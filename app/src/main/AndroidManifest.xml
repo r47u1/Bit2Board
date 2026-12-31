@@ -39,35 +39,60 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:host="*" />
+                <data android:pathPattern=".*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornothemepack" />
+                <data android:pathSuffix=".bit2boardthemepack" />
                 <data android:pathSuffix=".bornothemepack" />
+                <data android:pathPattern=".*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornotheme" />
+                <data android:pathSuffix=".bit2boardtheme" />
                 <data android:pathSuffix=".bornotheme" />
+                <data android:pathPattern=".*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornolang" />
+                <data android:pathSuffix=".bit2boardlang" />
                 <data android:pathSuffix=".bornolang" />
+                <data android:pathPattern=".*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornoclip" />
+                <data android:pathSuffix=".bit2boardclip" />
                 <data android:pathSuffix=".bornoclip" />
                 <data android:pathPattern=".*\\.clip" />
                 <data android:pathPattern=".*\\..*\\.clip" />
                 <data android:pathPattern=".*\\..*\\..*\\.clip" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.clip" />
                 <data android:pathSuffix=".clip" />
+                <data android:pathPattern=".*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornopdb" />
+                <data android:pathSuffix=".bit2boardpdb" />
                 <data android:pathSuffix=".bornopdb" />
             </intent-filter>
 
@@ -79,35 +104,60 @@
                 <data android:scheme="file" />
                 <data android:host="*" />
                 <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornothemepack" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardthemepack" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornothemepack" />
+                <data android:pathSuffix=".bit2boardthemepack" />
                 <data android:pathSuffix=".bornothemepack" />
+                <data android:pathPattern=".*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornotheme" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardtheme" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornotheme" />
+                <data android:pathSuffix=".bit2boardtheme" />
                 <data android:pathSuffix=".bornotheme" />
+                <data android:pathPattern=".*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornolang" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardlang" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornolang" />
+                <data android:pathSuffix=".bit2boardlang" />
                 <data android:pathSuffix=".bornolang" />
+                <data android:pathPattern=".*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornoclip" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardclip" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornoclip" />
+                <data android:pathSuffix=".bit2boardclip" />
                 <data android:pathSuffix=".bornoclip" />
                 <data android:pathPattern=".*\\.clip" />
                 <data android:pathPattern=".*\\..*\\.clip" />
                 <data android:pathPattern=".*\\..*\\..*\\.clip" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.clip" />
                 <data android:pathSuffix=".clip" />
+                <data android:pathPattern=".*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\..*\\.bornopdb" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.bit2boardpdb" />
                 <data android:pathPattern=".*\\..*\\..*\\..*\\.bornopdb" />
+                <data android:pathSuffix=".bit2boardpdb" />
                 <data android:pathSuffix=".bornopdb" />
             </intent-filter>
 
@@ -118,19 +168,27 @@
                 <data android:scheme="content" />
                 <data android:scheme="file" />
                 <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-bit2boardthemepack" />
                 <data android:mimeType="application/x-bornothemepack" />
+                <data android:mimeType="application/bit2boardthemepack" />
                 <data android:mimeType="application/bornothemepack" />
+                <data android:mimeType="application/x-bit2boardtheme" />
                 <data android:mimeType="application/x-bornotheme" />
+                <data android:mimeType="application/bit2boardtheme" />
                 <data android:mimeType="application/bornotheme" />
+                <data android:mimeType="application/x-bit2boardlang" />
                 <data android:mimeType="application/x-bornolang" />
+                <data android:mimeType="application/bit2boardlang" />
                 <data android:mimeType="application/bornolang" />
+                <data android:mimeType="application/x-bit2boardclip" />
                 <data android:mimeType="application/x-bornoclip" />
+                <data android:mimeType="application/x-bit2boardpdb" />
                 <data android:mimeType="application/x-bornopdb" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name="com.codepotro.borno.feature.ime.voice.VoicePermissionActivity"
+            android:name="com.r47u.bit2board.feature.ime.voice.VoicePermissionActivity"
             android:exported="false"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
@@ -145,7 +203,7 @@
         </provider>
 
         <service
-            android:name="com.codepotro.borno.feature.ime.KiebordService"
+            android:name="com.r47u.bit2board.feature.ime.Bit2BoardService"
             android:exported="true"
             android:directBootAware="true"
             android:icon="@mipmap/ic_launcher"

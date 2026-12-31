@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.codepotro.borno.theme"
+    namespace = "com.r47u.bit2board.theme"
     compileSdk = 36
 
     defaultConfig {

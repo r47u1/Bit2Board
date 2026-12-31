@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.codepotro.borno.common"
+    namespace = "com.r47u.bit2board.common"
     compileSdk = 36
 
     defaultConfig {

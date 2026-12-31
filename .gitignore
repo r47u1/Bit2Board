@@ -10,8 +10,8 @@ release/
 /captures
 .externalNativeBuild
 .cxx
-native/kiebord-engine/target/
-native/borno-engine/target/
+native/bit2board-engine/target/
+native/bit2board-engine/target/
 *.apk
 *.aab
 *.keystore
@@ -20,7 +20,7 @@ native/borno-engine/target/
 .kotlin/
 assets-src/*
 !assets-src/themes/
-!assets-src/*.bornotheme
+!assets-src/*.bit2boardtheme
 !assets-src/fonts/
 !assets-src/layouts/
 !assets-src/language-packs/

@@ -6,7 +6,7 @@
   "direction": "LTR",
   "processor": "m17n",
   "rules": "bn-khipro-dark.mim",
-  "gesture_mode": "bn_borno",
+  "gesture_mode": "bn_bit2board",
   "flags": [
     "NoAutoCapitalization",
     "NoRemoveSpaceBeforePunctuation"

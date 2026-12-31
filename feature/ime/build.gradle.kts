@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.codepotro.borno.feature.ime"
+    namespace = "com.r47u.bit2board.feature.ime"
     compileSdk = 36
     ndkVersion = "26.2.11394342"
 
@@ -37,7 +37,7 @@ android {
 // Automated cargo-ndk bridge task to build Rust core into jniLibs
 val repoRootDir = projectDir.parentFile.parentFile
 val buildRustCore = tasks.register<Exec>("buildRustCore") {
-    val rustProjectDir = repoRootDir.resolve("native/borno-engine")
+    val rustProjectDir = repoRootDir.resolve("native/bit2board-engine")
     val jniLibsDir = file("${projectDir}/src/main/jniLibs")
     val cargoExecutable = run {
         val userHome = System.getProperty("user.home")
@@ -73,7 +73,7 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders"
 
 // Compile .combined dictionaries into binary .dict assets
 val compileDictionaries = tasks.register<Exec>("compileDictionaries") {
-    val rustProjectDir = repoRootDir.resolve("native/borno-engine")
+    val rustProjectDir = repoRootDir.resolve("native/bit2board-engine")
     val cargoExecutable = run {
         val userHome = System.getProperty("user.home")
         val winCargo = file("$userHome/.cargo/bin/cargo.exe")

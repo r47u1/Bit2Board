@@ -1,31 +1,31 @@
-# Kiebord Keyboard Theme Development & Import Guide
+# Bit2Board Keyboard Theme Development & Import Guide
 
-This guide describes how to create, customize, and import keyboard themes for Kiebord using the unified `.bornotheme` format.
+This guide describes how to create, customize, and import keyboard themes for Bit2Board using the unified `.bit2boardtheme` format.
 
 ---
 
 ## 1. Overview
 
-Kiebord supports:
+Bit2Board supports:
 - Built-in original themes (Default Dark, AMOLED Black, Tokyo Night, Nord Frost, Default Light).
-- Bundled Borno color presets (Classics, AMOLED, Aesthetic, Pastels, and Accent colors).
-- Dynamic custom themes loaded from storage via `.bornotheme` files.
+- Bundled Bit2Board color presets (Classics, AMOLED, Aesthetic, Pastels, and Accent colors).
+- Dynamic custom themes loaded from storage via `.bit2boardtheme` files.
 
-The **`.bornotheme`** format is versioned by `schemaVersion`:
-- **`.bornotheme` Version 1 (`schemaVersion: 1`)**: Borno's legacy format for backward compatibility.
-- **`.bornotheme` Version 2 (`schemaVersion: 2`)**: Kiebord's transformed modern native format retaining all advanced engine capabilities.
+The **`.bit2boardtheme`** format is versioned by `schemaVersion`:
+- **`.bit2boardtheme` Version 1 (`schemaVersion: 1`)**: Bit2Board's legacy format for backward compatibility.
+- **`.bit2boardtheme` Version 2 (`schemaVersion: 2`)**: Bit2Board's transformed modern native format retaining all advanced engine capabilities.
 
 ---
 
 ## 2. Supported Formats
 
-### Format A: Borno Theme Version 1 (`.bornotheme` with `schemaVersion = 1`)
-The legacy Borno Keyboard theme format supporting solid colors, 2-stop linear gradients, and portable Base64-encoded wallpaper backgrounds. Files can be raw JSON or Base64-encoded UTF-8 strings.
+### Format A: Bit2Board Theme Version 1 (`.bit2boardtheme` with `schemaVersion = 1`)
+The legacy Bit2Board Keyboard theme format supporting solid colors, 2-stop linear gradients, and portable Base64-encoded wallpaper backgrounds. Files can be raw JSON or Base64-encoded UTF-8 strings.
 ```json
 {
   "schemaVersion": 1,
   "builder": "100",
-  "name": "Borno Sunset Orange",
+  "name": "Bit2Board Sunset Orange",
   "backgroundType": 4,
   "backgroundColor": "#1A1A1A",
   "backgroundOpacity": 255,
@@ -46,10 +46,10 @@ The legacy Borno Keyboard theme format supporting solid colors, 2-stop linear gr
 }
 ```
 
-> **Note on Image Backgrounds**: When `backgroundImageBase64` is included, Kiebord automatically decodes the image, downscales it to optimal dimensions (max 1280px), stores it in internal app storage, and manages its lifecycle.
+> **Note on Image Backgrounds**: When `backgroundImageBase64` is included, Bit2Board automatically decodes the image, downscales it to optimal dimensions (max 1280px), stores it in internal app storage, and manages its lifecycle.
 
-### Format B: Borno Theme Version 2 (`.bornotheme` Single-File JSON)
-The transformed native Kiebord theme format retaining all modern design and rendering capabilities:
+### Format B: Bit2Board Theme Version 2 (`.bit2boardtheme` Single-File JSON)
+The transformed native Bit2Board theme format retaining all modern design and rendering capabilities:
 - Multi-stop Linear, Radial, Sweep (angular), and 2D Mesh gradients.
 - Image backgrounds with blur radius, dimming overlay, and scale types (`crop`, `fit`, `fill`, `tile`).
 - Granular per-key overrides (`perKeyOverrides`) by coordinate, label, or key type.
@@ -125,11 +125,11 @@ The transformed native Kiebord theme format retaining all modern design and rend
 }
 ```
 
-### Format C: Full Asset Bundle (`.bornotheme` ZIP Package)
-For themes that include heavy binary assets (wallpapers and custom key icons), `.bornotheme` files can be standard ZIP packages containing raw companion files alongside `theme.json`:
+### Format C: Full Asset Bundle (`.bit2boardtheme` ZIP Package)
+For themes that include heavy binary assets (wallpapers and custom key icons), `.bit2boardtheme` files can be standard ZIP packages containing raw companion files alongside `theme.json`:
 
 ```
-my_theme.bornotheme (ZIP Archive)
+my_theme.bit2boardtheme (ZIP Archive)
 ├── theme.json                     # Theme specification (KeyboardThemeSpec v2)
 ├── background.jpg                 # Background wallpaper image (auto-discovered)
 └── icons/                         # Custom functional key icons (auto-discovered)
@@ -144,13 +144,13 @@ my_theme.bornotheme (ZIP Archive)
 ```
 
 **Auto-Discovery & Path Normalization**:
-- Kiebord automatically checks for ZIP magic bytes (`PK\u0003\u0004`) upon opening.
+- Bit2Board automatically checks for ZIP magic bytes (`PK\u0003\u0004`) upon opening.
 - Unpacks safely into `custom_themes/<theme_id>/` with strict ZipSlip directory traversal security.
 - Automatically connects `background.*` to the keyboard wallpaper.
 - Automatically connects `icons/*` to functional keys (Shift, Backspace, Action, Language, etc.).
 - Normalizes any relative paths in `theme.json` to local absolute paths on the device.
 
-### Format D: Bundled Presets (`borno_themes.json` asset)
+### Format D: Bundled Presets (`bit2board_themes.json` asset)
 ```json
 {
   "themes": [
@@ -182,13 +182,13 @@ Colors may be specified in any of the following standard hex representations:
 - `#RRGGBB` (6 hex characters, e.g., `#282828`, `#FDFE03`)
 - `#AARRGGBB` (8 hex characters with alpha, e.g., `#4D000000`, `#FFEBEFF2`)
 
-Kiebord's internal parser safely normalizes these formats without relying on platform-dependent Android APIs, ensuring compatibility across all devices and test environments.
+Bit2Board's internal parser safely normalizes these formats without relying on platform-dependent Android APIs, ensuring compatibility across all devices and test environments.
 
 ---
 
 ## 4. Key Attributes Mapping
 
-| Borno Field | Kiebord Attribute | Description |
+| Bit2Board Field | Bit2Board Attribute | Description |
 |---|---|---|
 | `backgroundColor` | `containerBackground` | Root keyboard surface background color |
 | `keyColor` | `keyBackground` | Standard alphabet and number keycaps |
@@ -209,11 +209,11 @@ Kiebord's internal parser safely normalizes these formats without relying on pla
 
 ---
 
-## 5. Importing Themes into Kiebord
+## 5. Importing Themes into Bit2Board
 
-1. Open Kiebord Settings.
+1. Open Bit2Board Settings.
 2. Navigate to **Theme & Appearance**.
-3. Tap the **+** card under Custom Themes and select **Import (.bornotheme)**.
-4. Select your `.bornotheme` file from the system document picker (or tap it in any file manager / messaging app).
+3. Tap the **+** card under Custom Themes and select **Import (.bit2boardtheme)**.
+4. Select your `.bit2boardtheme` file from the system document picker (or tap it in any file manager / messaging app).
 5. An interactive **Pre-Import Preview** bottom sheet will open with a live preview of the keyboard.
 6. Tap **Import** to confirm and apply, or **Cancel** to discard.
