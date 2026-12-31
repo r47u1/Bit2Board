@@ -5,16 +5,16 @@ plugins {
 }
 
 android {
-    namespace = "com.codepotro.borno.kiebord"
+    namespace = "com.r47u.bit2board"
     compileSdk = 36
     ndkVersion = "26.2.11394342"
 
     defaultConfig {
-        applicationId = "com.codepotro.borno.kiebord"
+        applicationId = "com.r47u.bit2board"
         minSdk = 24
         targetSdk = 36
-        versionCode = 30
-        versionName = "0.3.7"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

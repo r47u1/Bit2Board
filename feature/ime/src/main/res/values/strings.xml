@@ -1,4 +1,4 @@
 <resources>
-    <string name="ime_service_name">Kiebord Service</string>
-    <string name="ime_name">Kiebord</string>
+    <string name="ime_service_name">Bit2Board Service</string>
+    <string name="ime_name">Bit2Board</string>
 </resources>

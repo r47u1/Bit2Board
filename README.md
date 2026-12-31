@@ -1,50 +1,37 @@
-# Kiebord (Borno Community Edition)
-<p align="center">
-<img width="128" height="128" alt="Kiebord" src="https://github.com/user-attachments/assets/346d3099-7f42-462a-931c-959a216ebccc" />
-</p>
+# Bit2Board
 
-
-<table>
-  <tr>
-<td><img width="512" alt="borno-phonetic" src="https://github.com/user-attachments/assets/35c84108-40bb-4f04-99e7-04c9f9d58019" /></td>
-<td><img width="512" alt="national" src="https://github.com/user-attachments/assets/ce2f1910-4eb1-4d67-8f2b-b00b0153ae72" /></td>
-  </tr>
-</table>
-
-[![CI Build](https://github.com/JayedAhsan/Kiebord/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/JayedAhsan/Kiebord/actions/workflows/publish.yml)
-[![Latest Release](https://img.shields.io/github/v/release/JayedAhsan/Kiebord?include_prereleases&label=Latest%20Release)](https://github.com/JayedAhsan/Kiebord/releases)
+[![CI Build](https://github.com/r47u1/Bit2Board/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/r47u1/Bit2Board/actions/workflows/publish.yml)
+[![Latest Release](https://img.shields.io/github/v/release/r47u1/Bit2Board?include_prereleases&label=Latest%20Release)](https://github.com/r47u1/Bit2Board/releases)
 [![Android](https://img.shields.io/badge/Platform-Android%208.0%2B%20(API%2024%2B)-blue)](https://developer.android.com)
 [![Rust](https://img.shields.io/badge/Engine-Rust%20NDK-orange)](https://www.rust-lang.org)
 [![Kotlin](https://img.shields.io/badge/UI-Jetpack%20Compose-purple)](https://developer.android.com/jetpack/compose)
 [![License](https://img.shields.io/badge/License-GPL%203.0-green.svg)](https://www.gnu.org/licenses/gpl-3.0)
 ---
-<a href="https://origintech.live/products/kiebord" target="_blank"><img src="https://origintech.live/badge.svg" alt="Kiebord — featured on Origin Tech" width="200" height="44"></a>
-
 A free, open-source input method editor (IME) for Android built with Jetpack Compose and a native Rust engine.
 
 ---
 ## Overview
 
-Kiebord is the result of over 6 years of development on Borno Keyboard, heavily relying on its foundational transliteration architecture while introducing improved gesture typing, spatial touch modeling, and optimized runtime performance.
+Bit2Board is a fork of [Kiebord (Borno Community Edition)](https://github.com/JayedAhsan/Kiebord) by Jayed Ahsan Saad / Codepotro, rebranded and maintained by r47u1. Upstream Kiebord is the result of over 6 years of development on Borno Keyboard, with improved gesture typing, spatial touch modeling, and optimized runtime performance.
 
-The codebase represents an extensive modernization from legacy Java and C++ into modern Kotlin, Jetpack Compose, and a pure Rust core (`borno-engine`), with every migration step manually audited, refined, and verified.
+The codebase represents an extensive modernization from legacy Java and C++ into modern Kotlin, Jetpack Compose, and a pure Rust core (`bit2board-engine`), with every migration step manually audited, refined, and verified.
 
 ---
 
 ## Features
 
-Kiebord comes with the essential features you need for everyday typing, without bloat or complicated configuration menus. Additional capabilities will be implemented gradually.
+Bit2Board comes with the essential features you need for everyday typing, without bloat or complicated configuration menus. Additional capabilities will be implemented gradually.
 
 ### Supported Layouts
 
 | Language | Layouts |
 |---|---|
-| Bangla | Borno Phonetic, Avro Phonetic, Borno Easy, National (BSTI), Probhat, Khipro, Unijoy *(Extension)* |
-| English | QWERTY, Borno Math |
+| Bangla | Bit2Board Phonetic, Avro Phonetic, Bit2Board Easy, National (BSTI), Probhat, Khipro, Unijoy *(Extension)* |
+| English | QWERTY, Bit2Board Math |
 | Arabic | Arabic (with dedicated Harakat / diacritics row) |
 | Turkish *(Extension)* | Türkçe (Q), Türkçe (Compact), Türkçe (F) |
 
-*Additional languages, layouts, and dictionaries can be installed as `.bornolang` packs via **Settings > Language Extensions** (available through the in-app catalog or sideloaded from device storage). Custom layouts can also be added by placing JSON layout files in `assets/layouts/`.*
+*Additional languages, layouts, and dictionaries can be installed as `.bit2boardlang` packs via **Settings > Language Extensions** (available through the in-app catalog or sideloaded from device storage). Custom layouts can also be added by placing JSON layout files in `assets/layouts/`.*
 
 ### Input & Editing
 * **Gesture Typing**: Swipe-to-type support across supported layouts.
@@ -56,7 +43,7 @@ Kiebord comes with the essential features you need for everyday typing, without 
 * **Voice Typing**: Direct speech-to-text input via the system voice recognizer.
 * **One-Handed Mode & Resizing**: Toggleable left/right one-handed modes and adjustable keyboard height.
 * **Haptic Feedback**: Keypress vibration support.
-* **Themes**: Themes curated from Borno Keyboard.
+* **Themes**: Bundled color themes and a theme designer.
 * **Straightforward Settings**: Clean, uncluttered preference screens without confusing toggles.
 
 ---
@@ -64,7 +51,7 @@ Kiebord comes with the essential features you need for everyday typing, without 
 ## Project Structure
 
 ```
-kiebord/
+bit2board/
 ├── app/                  # Application entry point, onboarding, and settings UI
 ├── core/
 │   ├── common/           # Shared models (KeyDef, KeyType, etc.)
@@ -73,7 +60,7 @@ kiebord/
 ├── feature/
 │   └── ime/              # InputMethodService implementation, Compose canvas, and JNI bindings
 ├── native/
-│   └── borno-engine/     # Rust native library (spatial model, trie dictionaries, BornoTSF)
+│   └── bit2board-engine/     # Rust native library (spatial model, trie dictionaries, BornoTSF)
 └── docs/                 # Layout and theme development specifications
 ```
 
@@ -92,8 +79,8 @@ kiebord/
 
 Clone the repository:
 ```bash
-git clone https://github.com/JayedAhsan/Kiebord.git
-cd Kiebord
+git clone https://github.com/r47u1/Bit2Board.git
+cd Bit2Board
 ```
 
 Build the debug APK:
@@ -111,26 +98,19 @@ Build the release Android App Bundle (for Google Play):
 ./gradlew bundleRelease
 ```
 
-Binary dictionary assets (`.dict`) are tracked in the repository. To compile the native Rust engine (`borno-engine`) into `libborno_engine.so`:
+Binary dictionary assets (`.dict`) are tracked in the repository. To compile the native Rust engine (`bit2board-engine`) into `libbit2board_engine.so`:
 
 ```bash
-cd native/borno-engine
+cd native/bit2board-engine
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -o ../../feature/ime/src/main/jniLibs build --release
 ```
 
 ---
 
-## Support & Sponsor
+## Maintainer
 
-If you find Kiebord helpful, you can support its ongoing maintenance and development:
-* [Support Kiebord](https://jayed.me/support-kiebord)
-
----
-
-## Organization & Maintainer
-
-* **Organization**: [Codepotro](https://codepotro.com)
-* **Lead Maintainer**: [Jayed Ahsan Saad](https://jayed.me) ([@JayedAhsan](https://github.com/JayedAhsan))
+* **Maintainer**: [@r47u1](https://github.com/r47u1)
+* **Upstream**: [JayedAhsan/Kiebord](https://github.com/JayedAhsan/Kiebord) (Borno Community Edition) by Jayed Ahsan Saad / Codepotro
 
 ---
 
@@ -138,4 +118,4 @@ If you find Kiebord helpful, you can support its ongoing maintenance and develop
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See the `LICENSE` file for the full license text.
 
-All contributions are subject to the [Contributor License Agreement (CLA)](CLA.md), granting **Codepotro** dual-licensing rights for the Borno keyboard ecosystem.
+Bit2Board is a fork of Kiebord (Borno Community Edition) by Jayed Ahsan Saad / Codepotro and remains under GPL-3.0; the upstream [CLA.md](CLA.md) is retained unchanged for attribution.

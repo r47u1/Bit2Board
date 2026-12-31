@@ -7,9 +7,9 @@
   "author": "Codepotro",
   "credit": "Based on InScript mobile layout",
   "license": "Apache-2.0",
-  "description": "Bangla InScript fixed keyboard layouts (Borno shifted & AOSP)",
+  "description": "Bangla InScript fixed keyboard layouts (Bit2Board shifted & AOSP)",
   "layouts": [
-    "bn_inscript_borno",
+    "bn_inscript_bit2board",
     "bn_inscript"
   ]
 }

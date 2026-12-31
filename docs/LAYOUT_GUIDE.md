@@ -1,12 +1,12 @@
-# Kiebord Keyboard Layout Development Guide
+# Bit2Board Keyboard Layout Development Guide
 
-This guide describes how to create, test, and package custom keyboard layouts for Kiebord using the JSON layout format.
+This guide describes how to create, test, and package custom keyboard layouts for Bit2Board using the JSON layout format.
 
 ---
 
 ## 1. Overview
 
-Kiebord supports dynamic and bundled keyboard layouts defined in JSON. Layouts can be:
+Bit2Board supports dynamic and bundled keyboard layouts defined in JSON. Layouts can be:
 - Bundled with the application under `assets/layouts/<layout_id>.json` (shipped within the APK).
 - Loaded dynamically by users from the device's custom layouts folder.
 - Authored and referenced in the repository under [`assets-src/layouts/`](../assets-src/layouts/).
@@ -73,20 +73,20 @@ Flags can be specified as a single string (`"flag": "NoAutoCapitalization"`), a 
 ### Custom Symbol Pages (`?123` and `=\<`)
 
 Layouts can optionally provide their own `symbolsLayout` and `moreSymbolsLayout`.
-- **Row Height and Count Synchronization**: Whether switching between the alphabet page and `?123` (or `=\<`), Kiebord preserves identical row heights and row counts:
+- **Row Height and Count Synchronization**: Whether switching between the alphabet page and `?123` (or `=\<`), Bit2Board preserves identical row heights and row counts:
   - If the top number row is enabled (`showNumberRow`), both the alphabet and symbol pages render the top number row at row index 0 with matching height `(50 * scaleFactor).dp`.
   - If an extra row (such as Arabic Harakat diacritics or custom feature rows) is enabled, both the alphabet and symbol pages render the extra row with matching standard height `keyRowHeight`.
   - If either row is disabled by the user or layout configuration, neither page renders it.
-- **Dynamic Extra Row Carry-Over and Linking**: If an alphabet layout defines an enabled extra row (such as `harakat`), the symbols page can either provide its own corresponding extra row under the same `id` (e.g. Quranic stop marks for Arabic symbols), or Kiebord automatically carries over the alphabet extra row to the symbols page if row counts need matching. Toggling the feature in Settings updates both pages in lockstep.
-- **Duplicate Number Avoidance**: When the top number row is enabled on a symbol layout whose first core row contains digits, Kiebord automatically replaces that core row with the alternate symbols row (`~ < > _ ` º \ = { }` or shifted symbols) so numbers are not repeated across consecutive rows.
+- **Dynamic Extra Row Carry-Over and Linking**: If an alphabet layout defines an enabled extra row (such as `harakat`), the symbols page can either provide its own corresponding extra row under the same `id` (e.g. Quranic stop marks for Arabic symbols), or Bit2Board automatically carries over the alphabet extra row to the symbols page if row counts need matching. Toggling the feature in Settings updates both pages in lockstep.
+- **Duplicate Number Avoidance**: When the top number row is enabled on a symbol layout whose first core row contains digits, Bit2Board automatically replaces that core row with the alternate symbols row (`~ < > _ ` º \ = { }` or shifted symbols) so numbers are not repeated across consecutive rows.
 - **Localized Symbols**: Language-specific punctuation (such as Arabic question mark `؟`, comma `،`, semicolon `؛`, Eastern Arabic numbers `١, ٢, ٣...`, or Quranic stop marks) can be positioned directly on the symbol page.
-- **Automatic Fallback**: If a layout does not specify `symbolsLayout` (such as English QWERTY or Bengali layouts), Kiebord automatically falls back to the standard built-in symbols page with synchronized top number row behavior.
+- **Automatic Fallback**: If a layout does not specify `symbolsLayout` (such as English QWERTY or Bengali layouts), Bit2Board automatically falls back to the standard built-in symbols page with synchronized top number row behavior.
 
 ---
 
 ### `LayoutExtraRow` Properties
 
-Extra rows allow layouts to provide specialized key rows (such as Arabic Harakat diacritics, accented vowel bars, or mathematical symbol strips). Kiebord automatically creates a toggle switch under the layout in Settings for each declared extra row.
+Extra rows allow layouts to provide specialized key rows (such as Arabic Harakat diacritics, accented vowel bars, or mathematical symbol strips). Bit2Board automatically creates a toggle switch under the layout in Settings for each declared extra row.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -151,7 +151,7 @@ You can include special action codes in the `moreKeys` array to provide direct a
 | `ACTION_CUT` | Cuts selected text to the clipboard. |
 | `ACTION_COPY` | Copies selected text to the clipboard. |
 | `ACTION_PASTE` | Pastes current clipboard contents. |
-| `ACTION_SETTINGS` | Opens Kiebord settings. |
+| `ACTION_SETTINGS` | Opens Bit2Board settings. |
 | `ACTION_ONE_HANDED` | Toggles one-handed mode. |
 | `ACTION_EMOJI` | Opens the emoji picker. |
 
@@ -264,7 +264,7 @@ To provide an optional extra row (such as the Harakat row in Arabic or an accent
 }
 ```
 
-When Kiebord loads this layout:
+When Bit2Board loads this layout:
 1. It automatically adds a **Harakat row (حركات)** switch under the layout card in **Settings > Languages & Layouts**.
 2. Users can toggle the row on or off with immediate live preview updating.
 3. The choice is preserved across reboots in app preferences.
@@ -282,23 +282,23 @@ Complete, production-tested sample layouts are provided in the repository under 
 |---|---|---|
 | [`en_qwerty.json`](../assets-src/layouts/en_qwerty.json) | `en_qwerty` | **Canonical Reference Schema**: 10-key number row with superscript fractions & Bangla numerals in `moreKeys`, dedicated embedded symbol pages (`symbols_1` and `symbols_2`), gesture typing mode (`"gesture_mode": "qwerty"`), and action shortcuts (`ACTION_SELECT_ALL`, `ACTION_CUT`, `ACTION_COPY`, `ACTION_PASTE`, `ACTION_EMOJI`). |
 | [`bn_national_2004.json`](../assets-src/layouts/bn_national_2004.json) | `bn_national_2004` | National Layout: BDS 1738:2004 Layout |
-| [`bn_khipro_classic.json`](../assets-src/language-packs/khipro/layouts/bn_khipro_classic.json) | `bn_khipro_classic` | **Transliteration Engine Layout (Extension)**: Packaged in `khipro.bornolang` alongside Khipro Dark. Integrates with the m17n engine (`"processor": "m17n"`, `"rules": "bn-khipro.classic.mim"`), phonetic gesture typing model (`"gesture_mode": "bn_borno"`), behavioral flags (`"flags": ["NoAutoCapitalization", "NoRemoveSpaceBeforePunctuation"]`), non-breaking composition characters (`"extraCompositionChars": [",", "।"]`), and dedicated Bangla digits number row. |
-| [`bn_unijoy.json`](../assets-src/language-packs/unijoy/layouts/bn_unijoy.json) | `bn_unijoy` | **Fixed Layout (Extension)**: Packaged in `unijoy.bornolang` as a layout-only pack (no dictionary or rules). Uses the built-in fixed Bangla processor (`"processor": "bn_fixed"`), shifted labels with `flickUp` / `shiftedFlickUp` vowel forms, and layout-specific symbol pages with Bangla digits. |
+| [`bn_khipro_classic.json`](../assets-src/language-packs/khipro/layouts/bn_khipro_classic.json) | `bn_khipro_classic` | **Transliteration Engine Layout (Extension)**: Packaged in `khipro.bit2boardlang` alongside Khipro Dark. Integrates with the m17n engine (`"processor": "m17n"`, `"rules": "bn-khipro.classic.mim"`), phonetic gesture typing model (`"gesture_mode": "bn_bit2board"`), behavioral flags (`"flags": ["NoAutoCapitalization", "NoRemoveSpaceBeforePunctuation"]`), non-breaking composition characters (`"extraCompositionChars": [",", "।"]`), and dedicated Bangla digits number row. |
+| [`bn_unijoy.json`](../assets-src/language-packs/unijoy/layouts/bn_unijoy.json) | `bn_unijoy` | **Fixed Layout (Extension)**: Packaged in `unijoy.bit2boardlang` as a layout-only pack (no dictionary or rules). Uses the built-in fixed Bangla processor (`"processor": "bn_fixed"`), shifted labels with `flickUp` / `shiftedFlickUp` vowel forms, and layout-specific symbol pages with Bangla digits. |
 
 Developers and contributors can use these sample files as starting blueprints when designing new layouts or adapting existing ones.
 
 ---
 
-## 9. Language Extension Packs (.bornolang)
+## 9. Language Extension Packs (.bit2boardlang)
 
-Language extension packs allow adding new languages, layouts, binary dictionaries, and gesture typings to Kiebord dynamically without modifying the Kotlin or Rust codebase.
+Language extension packs allow adding new languages, layouts, binary dictionaries, and gesture typings to Bit2Board dynamically without modifying the Kotlin or Rust codebase.
 
 ### Pack Archive Structure
 
-A `.bornolang` file is a ZIP archive containing the following layout:
+A `.bit2boardlang` file is a ZIP archive containing the following layout:
 
 ```text
-<pack_id>.bornolang (Standard ZIP)
+<pack_id>.bit2boardlang (Standard ZIP)
 |-- pack.json                  (Required: Manifest metadata)
 |-- layouts/                   (Required: 1 or more layout JSON definitions)
 |   |-- <layout1>.json
@@ -409,7 +409,7 @@ python tools/pack_lang.py --all
 The script performs the following tasks:
 1. Validates `pack.json`, layout schemas, script rules, and char folding definitions.
 2. Compiles any `.combined` dictionary source files into `.dict` if needed.
-3. Assembles the `.bornolang` ZIP archive under `language-packs/releases/<id>.bornolang`.
+3. Assembles the `.bit2boardlang` ZIP archive under `language-packs/releases/<id>.bit2boardlang`.
 4. Computes the SHA-256 checksum and file size.
 5. Updates or appends the entry in `language-packs/index.json`.
 
@@ -417,7 +417,7 @@ The script performs the following tasks:
 
 ## 10. Dictionary Wordlists and Compilation (.combined)
 
-Kiebord uses a binary trie dictionary format (`.dict`) for fast on-device candidate lookup, prefix search, and next-word prediction. Raw wordlists are authored in the `.combined` text format.
+Bit2Board uses a binary trie dictionary format (`.dict`) for fast on-device candidate lookup, prefix search, and next-word prediction. Raw wordlists are authored in the `.combined` text format.
 
 ### File Format Specification
 
@@ -425,7 +425,7 @@ A `.combined` file consists of three sections:
 
 1. **Header metadata**: Semicolon-delimited key-value pairs at the beginning of the file.
    ```text
-   name=Sample English Dictionary;author=Kiebord;version=1;date=1700000000;license=GPLv3;
+   name=Sample English Dictionary;author=Bit2Board;version=1;date=1700000000;license=GPLv3;
    ```
 2. **Unigram entries**: Word and unigram frequency (0-255).
    ```text
@@ -443,7 +443,7 @@ A `.combined` file consists of three sections:
 A reference sample is provided in the repository at [`assets-src/dictionaries/en_sample.combined`](../assets-src/dictionaries/en_sample.combined):
 
 ```text
-name=Sample English Dictionary;author=Kiebord;version=1;date=1700000000;license=GPLv3;
+name=Sample English Dictionary;author=Bit2Board;version=1;date=1700000000;license=GPLv3;
 word=Hello,f=200
   bigram=World,f=150
   prev_word[0]=Hello
@@ -452,9 +452,9 @@ word=I,f=220
   bigram=use,f=190
   prev_word[0]=I
 word=use,f=190
-  bigram=Borno,f=170
+  bigram=Bit2Board,f=170
   prev_word[0]=use
-word=Borno,f=180
+word=Bit2Board,f=180
 ```
 
 ### Compiling to Binary Dictionary (.dict)
@@ -462,7 +462,7 @@ word=Borno,f=180
 To compile a `.combined` file into a `.dict` binary:
 
 ```bash
-cargo run --manifest-path native/borno-engine/Cargo.toml --bin compile_dict <input.combined> <output.dict>
+cargo run --manifest-path native/bit2board-engine/Cargo.toml --bin compile_dict <input.combined> <output.dict>
 ```
 
 When building language extension packs, `tools/pack_lang.py` automatically invokes this compiler when `.combined` source files are present in the pack directory.

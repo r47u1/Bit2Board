@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "kiebord"
+rootProject.name = "Bit2Board"
 
 include(":app")
 include(":core:common")

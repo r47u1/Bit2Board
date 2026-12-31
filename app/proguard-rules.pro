@@ -1,16 +1,16 @@
-# ProGuard / R8 rules for Kiebord
+# ProGuard / R8 rules for Bit2Board
 
 # Keep JNI / Rust NativeEngine methods
 -keepclasseswithmembernames class * {
     native <methods>;
 }
--keep class com.codepotro.borno.feature.ime.NativeEngine {
+-keep class com.r47u.bit2board.feature.ime.NativeEngine {
     *;
 }
 
 # Keep Activities, Services, and components launched by intent or reflection
--keep class com.codepotro.borno.kiebord.MainActivity { *; }
--keep class com.codepotro.borno.feature.ime.KiebordService { *; }
+-keep class com.r47u.bit2board.MainActivity { *; }
+-keep class com.r47u.bit2board.feature.ime.Bit2BoardService { *; }
 -keep class androidx.emoji2.emojipicker.BundledEmojiListLoader { *; }
 
 # Keep Kotlinx Serialization data models
@@ -23,7 +23,7 @@
 -keepclasseswithmembers class * {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep class com.codepotro.borno.common.model.** { *; }
--keep class com.codepotro.borno.theme.** { *; }
--keep class com.codepotro.borno.data.layout.** { *; }
+-keep class com.r47u.bit2board.common.model.** { *; }
+-keep class com.r47u.bit2board.theme.** { *; }
+-keep class com.r47u.bit2board.data.layout.** { *; }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 tools/pack_lang.py
-Standalone compiler and packaging tool for Kiebord .bornolang language extension packs.
+Standalone compiler and packaging tool for Bit2Board .bit2boardlang language extension packs.
 Uses only standard library modules.
 """
 
@@ -19,7 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SRC_DIR = REPO_ROOT / "assets-src" / "language-packs"
 DEFAULT_OUT_DIR = REPO_ROOT / "language-packs" / "releases"
 DEFAULT_INDEX_PATH = REPO_ROOT / "language-packs" / "index.json"
-NATIVE_CARGO_TOML = REPO_ROOT / "native" / "borno-engine" / "Cargo.toml"
+NATIVE_CARGO_TOML = REPO_ROOT / "native" / "bit2board-engine" / "Cargo.toml"
 
 
 def compute_sha256(filepath: Path) -> str:
@@ -127,10 +127,10 @@ def ensure_dictionary_compiled(pack_dir: Path, manifest: dict):
                 raise FileNotFoundError(f"Declared dictionaryFile not found: {dict_path}")
 
 
-def package_bornolang(pack_dir: Path, manifest: dict, out_dir: Path) -> Path:
+def package_bit2boardlang(pack_dir: Path, manifest: dict, out_dir: Path) -> Path:
     pack_id = manifest["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"{pack_id}.bornolang"
+    out_path = out_dir / f"{pack_id}.bit2boardlang"
 
     files_to_pack = []
 
@@ -208,7 +208,7 @@ def update_catalog_index(manifest: dict, pack_path: Path, sha256_hash: str, inde
         "version": manifest["version"],
         "author": manifest["author"],
         "description": description,
-        "downloadUrl": f"https://raw.githubusercontent.com/JayedAhsan/Kiebord/main/language-packs/releases/{pack_id}.bornolang",
+        "downloadUrl": f"https://raw.githubusercontent.com/r47u1/Bit2Board/main/language-packs/releases/{pack_id}.bit2boardlang",
         "sha256": sha256_hash,
         "sizeBytes": size_bytes,
         "hasDictionary": has_dict
@@ -245,7 +245,7 @@ def process_pack(pack_dir: Path, out_dir: Path, index_path: Path, validate_only:
 
     ensure_dictionary_compiled(pack_dir, manifest)
 
-    out_file = package_bornolang(pack_dir, manifest, out_dir)
+    out_file = package_bit2boardlang(pack_dir, manifest, out_dir)
     sha256 = compute_sha256(out_file)
     size = out_file.stat().st_size
     print(f"  Packaged: {out_file.relative_to(REPO_ROOT)}")
@@ -257,10 +257,10 @@ def process_pack(pack_dir: Path, out_dir: Path, index_path: Path, validate_only:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Kiebord Language Pack Compiler & Packager (.bornolang)")
+    parser = argparse.ArgumentParser(description="Bit2Board Language Pack Compiler & Packager (.bit2boardlang)")
     parser.add_argument("pack", nargs="?", help="Pack ID under assets-src/language-packs/ or custom path to pack folder")
     parser.add_argument("--all", action="store_true", help="Process all packs under assets-src/language-packs/")
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Destination directory for .bornolang files")
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR, help="Destination directory for .bit2boardlang files")
     parser.add_argument("--index-path", type=Path, default=DEFAULT_INDEX_PATH, help="Path to index.json catalog")
     parser.add_argument("--validate-only", action="store_true", help="Validate pack schema without packaging")
     parser.add_argument("--no-index", action="store_true", help="Do not update index.json")
