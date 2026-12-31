@@ -22,8 +22,15 @@ android {
     signingConfigs {
         create("release") {
             val keystorePath = System.getenv("KEYSTORE_FILE")
-            if (!keystorePath.isNullOrBlank() && file(keystorePath).exists()) {
-                storeFile = file(keystorePath)
+            val keystoreFile = keystorePath?.takeIf { it.isNotBlank() }?.let { file(it) }
+            // Only use the release keystore when it is a real, non-empty file
+            // with credentials; CI without signing secrets decodes an empty
+            // file, which must not be treated as a valid keystore.
+            if (keystoreFile != null && keystoreFile.exists() && keystoreFile.length() > 0 &&
+                !System.getenv("KEYSTORE_PASSWORD").isNullOrBlank() &&
+                !System.getenv("KEY_ALIAS").isNullOrBlank()
+            ) {
+                storeFile = keystoreFile
                 storePassword = System.getenv("KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("KEY_ALIAS")
                 keyPassword = System.getenv("KEY_PASSWORD")
@@ -39,7 +46,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // Fall back to the debug key when no release keystore is
+            // configured, so CI still produces an installable APK.
+            // Adding the signing secrets switches back to release signing.
             signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
+                ?: signingConfigs.getByName("debug")
         }
         debug {
         }
